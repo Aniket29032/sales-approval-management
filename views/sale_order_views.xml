@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ===================================================== -->
+    <!-- SALE ORDER FORM VIEW -->
+    <!-- ===================================================== -->
+
+    <record id="sale_order_form_approval_view" model="ir.ui.view">
+
+        <field name="name">sale.order.form.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+
+        <field name="arch" type="xml">
+
+            <!-- ===================================================== -->
+            <!-- Approval Status Bar -->
+            <!-- ===================================================== -->
+
+            <xpath expr="//sheet" position="before">
+
+                <field name="approval_state"
+                       widget="statusbar"
+                       statusbar_visible="draft,waiting,approved,rejected"/>
+
+            </xpath>
+
+            <!-- ===================================================== -->
+            <!-- Hide Confirm Button while Waiting Approval -->
+            <!-- ===================================================== -->
+
+            <xpath expr="//button[@name='action_confirm'][last()]"
+                   position="attributes">
+
+                <attribute name="invisible">
+                    state != 'draft' or approval_state == 'waiting'
+                </attribute>
+
+            </xpath>
+
+            <!-- ===================================================== -->
+            <!-- Manager Buttons -->
+            <!-- ===================================================== -->
+
+            <xpath expr="//header" position="inside">
+
+                <button
+                    name="action_approve"
+                    string="Approve"
+                    type="object"
+                    class="btn-success"
+                    groups="sales_approval_management.group_sale_approval_manager"
+                    invisible="approval_state != 'waiting'"/>
+
+                <button
+                    name="action_open_reject_wizard"
+                    string="Reject"
+                    type="object"
+                    class="btn-danger"
+                    groups="sales_approval_management.group_sale_approval_manager"
+                    invisible="approval_state != 'waiting'"/>
+
+                <button
+                    name="action_reset_to_draft"
+                    string="Reset to Draft"
+                    type="object"
+                    class="btn-secondary"
+                    groups="sales_approval_management.group_sale_approval_manager"
+                    invisible="approval_state != 'rejected'"/>
+
+            </xpath>
+
+            <!-- ===================================================== -->
+            <!-- Approval Pages -->
+            <!-- ===================================================== -->
+
+            <xpath expr="//notebook" position="inside">
+
+                <!-- ============================================== -->
+                <!-- Approval Information -->
+                <!-- ============================================== -->
+
+                <page string="Approval Information">
+
+                    <group>
+
+                        <group string="Approval Details">
+
+                            <field name="approval_reason"
+                                   readonly="1"/>
+
+                            <field name="reject_reason"
+                                   readonly="1"
+                                   invisible="not reject_reason"/>
+
+                        </group>
+
+                        <group string="Current Approval">
+
+                            <field name="submitted_by"
+                                   readonly="1"/>
+
+                            <field name="submitted_date"
+                                   readonly="1"/>
+
+                            <field name="approved_by"
+                                   readonly="1"/>
+
+                            <field name="approved_date"
+                                   readonly="1"/>
+
+                        </group>
+
+                    </group>
+
+                </page>
+
+                <!-- ============================================== -->
+                <!-- Approval History -->
+                <!-- ============================================== -->
+
+                <page string="Approval History">
+
+                    <field name="approval_history_ids"
+                           nolabel="1"
+                           readonly="1">
+
+                        <list create="0"
+                              edit="0"
+                              delete="0">
+
+                            <field name="create_date"
+                                   string="Date"/>
+
+                            <field name="action"/>
+
+                            <field name="action_by"/>
+
+                            <field name="approval_reason"/>
+
+                            <field name="reject_reason"/>
+
+                            <field name="note"/>
+
+                        </list>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+    <!-- ===================================================== -->
+    <!-- SALE ORDER LIST VIEW -->
+    <!-- ===================================================== -->
+
+    <record id="sale_order_tree_approval_view" model="ir.ui.view">
+
+        <field name="name">sale.order.tree.approval</field>
+
+        <field name="model">sale.order</field>
+
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='amount_total']"
+                   position="after">
+
+                <field name="approval_state"
+                       widget="badge"
+                       optional="show"
+                       decoration-success="approval_state == 'approved'"
+                       decoration-warning="approval_state == 'waiting'"
+                       decoration-danger="approval_state == 'rejected'"
+                       decoration-muted="approval_state == 'draft'"/>
+
+                <field name="approval_reason"
+                       optional="show"/>
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+</odoo>

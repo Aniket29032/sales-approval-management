@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===================================================== -->
+    <!-- QUOTATION SUBMITTED FOR APPROVAL -->
+    <!-- ===================================================== -->
+
+    <record id="mail_template_sale_approval_request" model="mail.template">
+
+        <field name="name">Quotation Submitted For Approval</field>
+
+        <field name="model_id" ref="sale.model_sale_order"/>
+
+        <field name="subject">Approval Required - {{ object.name }}</field>
+
+        <field name="email_from">{{ (user.email or 'noreply@example.com') }}</field>
+
+        <field name="body_html" type="html">
+
+            <div>
+
+                <p>Hello,</p>
+
+                <p>
+
+                    A quotation has been submitted for approval.
+
+                </p>
+
+                <table border="0"
+                       cellpadding="6"
+                       cellspacing="0">
+
+                    <tr>
+                        <td><strong>Quotation</strong></td>
+                        <td>
+                            <t t-out="object.name"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Customer</strong></td>
+                        <td>
+                            <t t-out="object.partner_id.name"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Salesperson</strong></td>
+                        <td>
+                            <t t-out="object.user_id.name"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Total</strong></td>
+                        <td>
+                            <t t-out="object.amount_total"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Approval Required</strong></td>
+                        <td>
+                            <t t-out="object.approval_reason"/>
+                        </td>
+                    </tr>
+
+                </table>
+
+                <br/>
+
+                <p>
+
+                    Please review this quotation in Odoo.
+
+                </p>
+
+            </div>
+
+        </field>
+
+    </record>
+
+
+
+    <!-- ===================================================== -->
+    <!-- QUOTATION APPROVED -->
+    <!-- ===================================================== -->
+
+    <record id="mail_template_sale_approval_approved"
+            model="mail.template">
+
+        <field name="name">Quotation Approved</field>
+
+        <field name="model_id" ref="sale.model_sale_order"/>
+
+        <field name="subject">Your Quotation Has Been Approved - {{ object.name }}</field>
+
+        <field name="email_from">{{ (user.email or 'noreply@example.com') }}</field>
+
+        <field name="body_html" type="html">
+
+            <div>
+
+                <p>
+
+                    Dear
+                    <strong>
+                        <t t-out="object.user_id.name"/>
+                    </strong>,
+
+                </p>
+
+                <p>
+
+                    Your quotation has been approved.
+
+                </p>
+
+                <table border="0"
+                       cellpadding="6"
+                       cellspacing="0">
+
+                    <tr>
+                        <td><strong>Quotation</strong></td>
+                        <td>
+                            <t t-out="object.name"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Customer</strong></td>
+                        <td>
+                            <t t-out="object.partner_id.name"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Approved By</strong></td>
+                        <td>
+                            <t t-out="object.approved_by.name"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Approved On</strong></td>
+                        <td>
+                            <t t-out="object.approved_date"/>
+                        </td>
+                    </tr>
+
+                </table>
+
+                <br/>
+
+                <p>
+
+                    The quotation has been confirmed successfully.
+
+                </p>
+
+            </div>
+
+        </field>
+
+    </record>
+
+
+
+    <!-- ===================================================== -->
+    <!-- QUOTATION REJECTED -->
+    <!-- ===================================================== -->
+
+    <record id="mail_template_sale_approval_rejected"
+            model="mail.template">
+
+        <field name="name">Quotation Rejected</field>
+
+        <field name="model_id" ref="sale.model_sale_order"/>
+
+        <field name="subject">Your Quotation Has Been Rejected - {{ object.name }}</field>
+
+        <field name="email_from">{{ (user.email or 'noreply@example.com') }}</field>
+
+        <field name="body_html" type="html">
+
+            <div>
+
+                <p>
+
+                    Dear
+                    <strong>
+                        <t t-out="object.user_id.name"/>
+                    </strong>,
+
+                </p>
+
+                <p>
+
+                    Your quotation has been rejected.
+
+                </p>
+
+                <table border="0"
+                       cellpadding="6"
+                       cellspacing="0">
+
+                    <tr>
+                        <td><strong>Quotation</strong></td>
+                        <td>
+                            <t t-out="object.name"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Customer</strong></td>
+                        <td>
+                            <t t-out="object.partner_id.name"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Rejected By</strong></td>
+                        <td>
+                            <t t-out="object.env.user.name"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Reason</strong></td>
+                        <td>
+                            <t t-out="object.reject_reason"/>
+                        </td>
+                    </tr>
+
+                </table>
+
+                <br/>
+
+                <p>
+
+                    Please review the rejection reason, update the quotation if required, and submit it again for approval.
+
+                </p>
+
+            </div>
+
+        </field>
+
+    </record>
+
+</odoo>
